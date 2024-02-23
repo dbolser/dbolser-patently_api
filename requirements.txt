@@ -1,0 +1,9 @@
+fastapi 
+uvicorn[standard]
+pydantic
+AzureOpenAI
+openai
+bs4
+requests
+azure.storage.blob
+lxml
