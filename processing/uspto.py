@@ -528,6 +528,7 @@ def fixDict(t):
         return t
     return t
 
+
 def list_folders_in_blob(
     client: BlobServiceClient = AZURE_BLOB_SERVICE_CLIENT,
     container_name: str = AZURE_BLOB_CONTAINER_NAME,
@@ -536,23 +537,23 @@ def list_folders_in_blob(
     container_client = client.get_container_client(container_name)
     folders = set()
 
-    return list(container_client.list_blobs())
+    return client, container_name, container_client
     for blob in container_client.list_blobs():
         # Split the blob name by '/' to simulate a folder structure
-        parts = blob.name.split('/')
+        parts = blob.name.split("/")
         if len(parts) > 1:
             # Add the folder part to the set if it's not just a file in the root
             folder = parts[0]
             folders.add(folder)
-    
+
     return list(folders)
+
 
 # Example usage:
 # AZURE_BLOB_SERVICE_CLIENT = BlobServiceClient.from_connection_string("your_connection_string_here")
 # container_name = "your_container_name_here"
 # folders = list_folders_in_blob(AZURE_BLOB_SERVICE_CLIENT, container_name)
 # print(folders)
-
 
 
 def save_json_remote(
