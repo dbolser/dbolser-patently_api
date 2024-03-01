@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 import logging
 import os
 
+
 load_dotenv()
 
 uri = os.getenv("MONGODB_CONNECTION_STRING")
@@ -21,7 +22,7 @@ db = client.patentlydb
 collection = db.uspto
 
 
-def insert_or_replace_document(blob_json: dict, is_pending: bool):
+def insert_or_replace_document(blob_json: dict, is_pending: bool, verbose = False ):
     # Check if the _id exists in the collection
     document_id = blob_json.get("_id")
     if document_id is not None:
@@ -32,12 +33,17 @@ def insert_or_replace_document(blob_json: dict, is_pending: bool):
             if not is_pending:
                 try:
                     collection.replace_one({"_id": document_id}, blob_json)
-                    print("inserted")
+                    if verbose:
+                        logging.info("inserted")
                     return True
                 except Exception as e:
                     logging.error(
                         f"Error replacing document with _id {document_id}: {e}"
                     )
+                    with open("error_messages.txt", "a") as f:
+                        f.write(
+                            str(e) + "\n"
+                        )                       
             else:
                 # If _id exists and is_pending is True, skip
                 return False
@@ -45,13 +51,19 @@ def insert_or_replace_document(blob_json: dict, is_pending: bool):
             # If _id does not exist, insert the new document
             try:
                 collection.insert_one(blob_json)
-                print("inserted")
+                if verbose:
+                    logging.info("inserted")
                 return True
-            except DuplicateKeyError:
+            except Exception as e:
                 logging.error(
-                    f"Error inserting document with _id {document_id}: DuplicateKeyError"
-                )
+                    f"Error inserting document with _id {document_id}:" + str(e)
+                )                    
+                with open("error_messages.txt", "a") as f:
+                        f.write(
+                            str(e) + "\n"
+                        )   
                 return False
+            
     else:
         logging.error("The provided document does not have an '_id' field.")
 

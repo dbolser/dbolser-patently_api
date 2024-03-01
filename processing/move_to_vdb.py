@@ -1,7 +1,6 @@
 import json
 import logging
 from processing.uspto import list_folders_in_blob
-
 from vdb.mongodb import insert_or_replace_document
 
 
@@ -15,25 +14,54 @@ def download_and_upsert(blob_name, container_client, buffer_name="files_inserted
 
     try:
         res = insert_or_replace_document(blob_json, is_pending)
+
         if res == True:
             with open(buffer_name, "a") as f:
                 f.write(
-                    blob_name + "," + blob_json["metadata"]["application_status"] + "\n"
+                    blob_name + "\n"
+                )
+
+        if res == False:
+            with open("error_" + buffer_name, "a") as f:
+                f.write(
+                    blob_name  + "\n"
                 )
     except Exception as e:
         logging.error(f"Error inserting document {blob_name}: {e}")
+        with open("error_" + buffer_name, "a") as f:
+            f.write(
+                blob_name +  "\n"
+            )    
+        with open("error_messages.txt", "a") as f:
+            f.write(
+                str(e) + "\n"
+            )                   
 
 
-def download_and_upsert(buffer_name="files_inserted.txt", how_many=-1):
+def run(buffer_name="files_inserted.txt", how_many=-1, MIN = 0):
     client, container_name, container_client = list_folders_in_blob()
     blobs = container_client.list_blobs()
     n = 0
-
+    
     for blob in blobs:
-        if n == how_many:
-            break
         n += 1
-        # with open(buffer_name, "r") as f:
-        #     processed = f.readlines()
+        if n >= MIN:        
+            with open(buffer_name, 'r') as f:
+                processed = f.readlines()
 
-        download_and_upsert(blob.name, container_client, buffer_name)
+            with open('mongodb_started.txt', 'r') as f:
+                started = f.readlines()            
+
+            excl = [ x.strip() for x in processed ] + [ x.strip() for x in started ]
+            if blob.name not in excl:
+                if n % 1000 == 0:
+                    print(' * * * * * * * ' + str(n) + " * * * * * * * ")
+                    
+                if n == how_many:
+                    break
+                n += 1
+                # with open(buffer_name, "r") as f:
+                #     processed = f.readlines()
+                with open('mongodb_started.txt', 'a') as f:
+                    f.write(blob.name.strip() + "\n")               
+                download_and_upsert(blob.name, container_client, buffer_name)

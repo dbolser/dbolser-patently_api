@@ -9,7 +9,6 @@ import html
 import re
 from typing import List, Optional
 from pydantic import BaseModel, Field
-import logging
 from bs4 import BeautifulSoup
 
 from typing import List

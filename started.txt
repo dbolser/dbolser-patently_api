@@ -94,3 +94,5 @@ https://bulkdata.uspto.gov/data/patent/grant/redbook/fulltext/2024/ipg240213_r1.
 https://bulkdata.uspto.gov/data/patent/grant/redbook/fulltext/2024/ipg240130.zip
 https://bulkdata.uspto.gov/data/patent/grant/redbook/fulltext/2023/ipg231003.zip
 https://bulkdata.uspto.gov/data/patent/grant/redbook/fulltext/2023/ipg231226.zip
+https://bulkdata.uspto.gov/data/patent/grant/redbook/fulltext/2023/ipg231024.zip
+https://bulkdata.uspto.gov/data/patent/grant/redbook/fulltext/2023/ipg231017.zip
