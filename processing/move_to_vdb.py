@@ -1,7 +1,7 @@
 import json
 import logging
 from processing.uspto import list_folders_in_blob
-from vdb.mongodb import insert_or_replace_document
+from vdb.qdrant import add_or_ignore, add_results_to_qdrant
 
 
 def download_and_upsert(blob_name, container_client, buffer_name="files_inserted.txt"):
@@ -13,7 +13,8 @@ def download_and_upsert(blob_name, container_client, buffer_name="files_inserted
     is_pending = blob_json["metadata"]["application_status"] == "pending"
 
     try:
-        res = insert_or_replace_document(blob_json, is_pending)
+        #res = insert_or_replace_document(blob_json, is_pending)
+        res = add_or_ignore( blob_json, is_pending )
 
         if res == True:
             with open(buffer_name, "a") as f:
@@ -38,18 +39,20 @@ def download_and_upsert(blob_name, container_client, buffer_name="files_inserted
             )                   
 
 
-def run(buffer_name="files_inserted.txt", how_many=-1, MIN = 0):
+def run(buffer_name="files_inserted_qdrant.txt", how_many=-1, MIN = 0):
     client, container_name, container_client = list_folders_in_blob()
     blobs = container_client.list_blobs()
     n = 0
     
     for blob in blobs:
+        if n == how_many:
+            return 
         n += 1
         if n >= MIN:        
             with open(buffer_name, 'r') as f:
                 processed = f.readlines()
 
-            with open('mongodb_started.txt', 'r') as f:
+            with open('qdrant_started.txt', 'r') as f:
                 started = f.readlines()            
 
             excl = [ x.strip() for x in processed ] + [ x.strip() for x in started ]
