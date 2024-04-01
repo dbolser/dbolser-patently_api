@@ -48,7 +48,10 @@ def search( search_term: str ):
     return [ x.model_dump() for x in hits ]
     
 
+def get_from_id( id: int ):
+    return(  qdrant_client.scroll( collection_name='uspto_test', 
+                                            scroll_filter= Filter( must = [ HasIdCondition( has_id = [id])] )))
+
 def hasId( id: int ):
-    results, _ = qdrant_client.scroll( collection_name='uspto_test', 
-                                            scroll_filter= Filter( must = [ HasIdCondition( has_id = [id])] ))
+    results, _ = get_from_id( id )
     return( len(results ) )    

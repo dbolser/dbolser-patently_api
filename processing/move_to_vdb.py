@@ -1,16 +1,34 @@
 import json
 import logging
+from ai.keyphrase_extractors import extract_keywords_with_gpt
 from processing.uspto import list_folders_in_blob
 from vdb.qdrant import add_or_ignore, add_results_to_qdrant
 
 
-def download_and_upsert(blob_name, container_client, buffer_name="files_inserted.txt"):
+def download_and_upsert(blob_name, container_client, buffer_name="files_inserted.txt", extract_keywords = True ):
     blob = container_client.download_blob(blob_name).readall()
     blob_str = blob.decode("utf-8")
 
     blob_json = json.loads(blob_str)[0]
 
     is_pending = blob_json["metadata"]["application_status"] == "pending"
+
+    abstract = blob_json['metadata']['abstract']
+
+    if extract_keywords:
+        if len(abstract):
+            keywords = extract_keywords_with_gpt( abstract[0])
+
+        else:
+            keywords = []
+        
+        j = {'id': blob_json['_id'], "keywords": keywords }
+        jString = json.dumps(j)
+
+        with open('keywords.txt', 'a') as f:
+            f.write(jString + "\n")   
+
+        blob_json['metadata']['keywords'] = keywords 
 
     try:
         #res = insert_or_replace_document(blob_json, is_pending)
@@ -48,6 +66,8 @@ def run(buffer_name="files_inserted_qdrant.txt", how_many=-1, MIN = 0):
         if n == how_many:
             return 
         n += 1
+        if n % 10000 == 0:
+            print(n)
         if n >= MIN:        
             with open(buffer_name, 'r') as f:
                 processed = f.readlines()
