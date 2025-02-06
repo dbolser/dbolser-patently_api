@@ -4,6 +4,8 @@ import logging
 
 logging.basicConfig(level=logging.ERROR)
 load_dotenv()
+azure_connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
+#print(f"AZURE_STORAGE_CONNECTION_STRING: {azure_connection_string}")
 
 from processing.uspto import process_single_file
 

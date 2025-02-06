@@ -3,6 +3,8 @@ import logging
 from ai.keyphrase_extractors import extract_keywords_with_gpt
 from processing.uspto import list_folders_in_blob
 from vdb.qdrant import add_or_ignore, add_results_to_qdrant
+from vdb.mongodb import insert_or_replace_document
+
 
 
 def download_and_upsert(blob_name, container_client, buffer_name="files_inserted.txt", extract_keywords = True ):
@@ -31,8 +33,8 @@ def download_and_upsert(blob_name, container_client, buffer_name="files_inserted
         blob_json['metadata']['keywords'] = keywords 
 
     try:
-        #res = insert_or_replace_document(blob_json, is_pending)
-        res = add_or_ignore( blob_json, is_pending )
+        res = insert_or_replace_document(blob_json, is_pending)
+        #cg res = add_or_ignore( blob_json, is_pending )
 
         if res == True:
             with open(buffer_name, "a") as f:
