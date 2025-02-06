@@ -25,6 +25,9 @@ jobs:
           ssh -o StrictHostKeyChecking=no ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} << 'EOF'
             cd /home/${{ secrets.VM_USER }}/patently_api
             git pull origin main
+            if [ ! -d "venv" ]; then
+              python3 -m venv venv
+            fi
             source venv/bin/activate
             pip install -r requirements.txt
             # systemctl restart my-app  # Restart the app service if needed
