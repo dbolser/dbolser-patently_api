@@ -23,7 +23,7 @@ jobs:
       - name: Deploy to Azure VM
         run: |
           ssh ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} << 'EOF'
-            cd /home/${{ secrets.VM_USER }}/uspto-dataloader
+            cd /home/${{ secrets.VM_USER }}/patently_api
             git pull origin main
             pip3 install -r requirements.txt
           EOF
