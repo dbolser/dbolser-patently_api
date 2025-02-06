@@ -1,9 +1,10 @@
 name: Deploy to Azure VM
 
 on:
-  push:
-    branches:
-      - main  # Deploy on push to main branch
+  workflow_dispatch:
+  # push:
+    # branches:
+      # - main  # Deploy on push to main branch
 
 jobs:
   deploy:
@@ -19,11 +20,12 @@ jobs:
           echo "${{ secrets.VM_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.VM_HOST }} >> ~/.ssh/known_hosts
-
       - name: Deploy to Azure VM
         run: |
-          ssh ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} << 'EOF'
-            cd /home/${{ secrets.VM_USER }}/patently_api
+          ssh -o StrictHostKeyChecking=no ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} << 'EOF'
+            cd /home/${{ secrets.VM_USER }}/my-python-app
             git pull origin main
-            pip3 install -r requirements.txt
+            source venv/bin/activate
+            pip install -r requirements.txt
+            # systemctl restart my-app  # Restart the app service if needed
           EOF
