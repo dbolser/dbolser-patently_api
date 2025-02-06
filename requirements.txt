@@ -8,3 +8,5 @@ requests
 azure.storage.blob
 lxml
 pymongo[srv]
+typing
+vdb
