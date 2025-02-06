@@ -23,7 +23,7 @@ jobs:
       - name: Deploy to Azure VM
         run: |
           ssh -o StrictHostKeyChecking=no ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} << 'EOF'
-            cd /home/${{ secrets.VM_USER }}/my-python-app
+            cd /home/${{ secrets.VM_USER }}/patently_api
             git pull origin main
             source venv/bin/activate
             pip install -r requirements.txt
