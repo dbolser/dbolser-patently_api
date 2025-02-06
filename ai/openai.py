@@ -5,7 +5,7 @@ from typing import List
 
 client = AzureOpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
-    api_version="2023-12-01-preview",
+    api_version='2024-10-21', #"2023-12-01-preview",
     azure_endpoint=os.getenv("OPENAI_AZURE_ENDPOINT"),
 )    
 
