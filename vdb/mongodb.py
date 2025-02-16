@@ -22,7 +22,7 @@ db = client.patentlydb
 collection = db.uspto
 
 
-def insert_or_replace_document(blob_json: dict, is_pending: bool, verbose = False ):
+def insert_or_replace_document_mongodb(blob_json: dict, is_pending: bool, verbose = False ):
     # Check if the _id exists in the collection
     document_id = blob_json.get("_id")
     if document_id is not None:
