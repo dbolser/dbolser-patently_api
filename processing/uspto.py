@@ -22,10 +22,10 @@ from io import BytesIO
 from zipfile import ZipFile
 
 
-CONNECTION_STRING = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 #CONNECTION_STRING = "DefaultEndpointsProtocol=https;AccountName=patentlystorage;AccountKey=3Gyu41zwb3I61zq87P7ar1Psx4DXJJfMBfqJ2tSylVRhRk7eqbLw43q9f2WrEwri931zoCRK0vYk+AStpLLULw==;EndpointSuffix=core.windows.net"
+CONNECTION_STRING = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 AZURE_BLOB_SERVICE_CLIENT = BlobServiceClient.from_connection_string(CONNECTION_STRING)
-AZURE_BLOB_CONTAINER_NAME = "usptodev" #"usptoprod"
+AZURE_BLOB_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER") #"usptodev" #"usptoprod"
 
 
 class ReferentialDocument(BaseModel):
