@@ -21,6 +21,7 @@ import requests
 from io import BytesIO
 from zipfile import ZipFile
 from ai.keyphrase_extractors import extract_keywords_with_gpt
+from vdb.postgresql import insert_or_replace_document_pg
 
 
 #CONNECTION_STRING = "DefaultEndpointsProtocol=https;AccountName=patentlystorage;AccountKey=3Gyu41zwb3I61zq87P7ar1Psx4DXJJfMBfqJ2tSylVRhRk7eqbLw43q9f2WrEwri931zoCRK0vYk+AStpLLULw==;EndpointSuffix=core.windows.net"
@@ -577,7 +578,7 @@ def save_json_remote(
     blob_client.upload_blob(json.dumps(data), overwrite=overwrite)
 
 
-def process_single_file(filename, origin="remote"):
+def process_single_file(filename, origin="remote", upload_to_vdb = True):
     if origin == "remote":
         xml_texts = load_and_extract_all_xmls_from_zip(filename)
         xml_splits = split_files(xml_texts)
@@ -599,6 +600,12 @@ def process_single_file(filename, origin="remote"):
                 continue
 
             storage_object = get_storage_object(res)
+            if upload_to_vdb == True:
+                document_data = storage_object[0]
+                # logging.error(f"process_single_file {res.application_number}")
+                is_pending = document_data["metadata"]["application_status"] == "pending"
+                insert_or_replace_document_pg(document_data, is_pending)
+                # logging.error(f"process_single_file {res.application_number} updload to vdb done")
 
             save_json_remote(
                 f"{res.application_number}/{res.publication_number}", storage_object
@@ -607,9 +614,11 @@ def process_single_file(filename, origin="remote"):
 
             n += 1
         except Exception as e:
-            logging.error(f"Failed to process {n} of {len(xml_splits)}")
+            logging.error(f"process_single_file: Failed to process {n} of {len(xml_splits)}")
             logging.error(e)
             failed.append(elm)
+            if res and res.application_number:
+                logging.error(f"process_single_file failing application_number: {res.application_number}")
             continue
 
 
