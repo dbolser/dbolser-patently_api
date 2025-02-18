@@ -88,6 +88,9 @@ def insert_or_replace_document_pg(blob_json: dict, is_pending: bool, verbose=Fal
         values_list = blob_json.get("values")
         values_array = values_list if isinstance(values_list, list) else None
         
+        metadata_grant_date = metadata.get("grant_date")
+        metadata_grant_date = metadata_grant_date if metadata_grant_date is not None else None
+
         keywords_array = metadata.get("keywords")
         if not isinstance(keywords_array, list):
             keywords_array = None  # Ensure it's None if missing or not a list
@@ -101,7 +104,7 @@ def insert_or_replace_document_pg(blob_json: dict, is_pending: bool, verbose=Fal
             metadata.get("publication_title"), 
             metadata.get("publication_number"),
             metadata.get("publication_date"), 
-            metadata.get("grant_date"),
+            metadata_grant_date,
             metadata.get("application_number"), 
             metadata.get("application_type"),
             metadata.get("application_date"), 
