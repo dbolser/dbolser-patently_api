@@ -600,6 +600,9 @@ def process_single_file(filename, origin="remote", upload_to_vdb = True):
                 continue
 
             storage_object = get_storage_object(res)
+            save_json_remote(
+                f"{res.application_number}/{res.publication_number}", storage_object
+            )
             if upload_to_vdb == True:
                 document_data = storage_object[0]
                 # logging.error(f"process_single_file {res.application_number}")
@@ -607,9 +610,6 @@ def process_single_file(filename, origin="remote", upload_to_vdb = True):
                 insert_or_replace_document_pg(document_data, is_pending)
                 # logging.error(f"process_single_file {res.application_number} updload to vdb done")
 
-            save_json_remote(
-                f"{res.application_number}/{res.publication_number}", storage_object
-            )
             # print(res)
 
             n += 1
