@@ -20,6 +20,7 @@ import json
 import requests
 from io import BytesIO
 from zipfile import ZipFile
+from ai.keyphrase_extractors import extract_keywords_with_gpt
 
 
 #CONNECTION_STRING = "DefaultEndpointsProtocol=https;AccountName=patentlystorage;AccountKey=3Gyu41zwb3I61zq87P7ar1Psx4DXJJfMBfqJ2tSylVRhRk7eqbLw43q9f2WrEwri931zoCRK0vYk+AStpLLULw==;EndpointSuffix=core.windows.net"
@@ -442,16 +443,24 @@ def get_storage_object(
     element: Publication,
     keys_to_embed=["abstract", "publication_title"],  # , "application_type", "claims"],
     keys_to_drop=[],
+    extract_keywords = True
 ):
     """Inserts a patent into the collection."""
     json_object = element.model_dump()
     text = embedding_text_extractor(json_object, keys_to_embed)
     vector = get_embedding(text)
-
     # drop keys
     for key in keys_to_drop:
         json_object.pop(key, None)
 
+    if extract_keywords:
+        abstract = json_object.get("abstract", [])
+        if len(abstract) and len(abstract[0]):
+            json_object["keywords"] = extract_keywords_with_gpt(abstract[0])
+        else:
+            json_object["keywords"] = []    
+    #logging.error(f"Document {element.application_number}, length: {len(abstract[0])}, keywords: {json_object["keywords"]}")
+    
     metadata = fixDict(json_object)
     metadata.pop("referential_documents")
 
@@ -464,7 +473,6 @@ def get_storage_object(
         }
     ]
     # res = myIndex.upsert(vectors=data)
-
     return data
 
 

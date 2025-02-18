@@ -14,6 +14,8 @@ Scripts for downloading patents from uspto, creating embeddings and keywords and
     AZ_POSTGRES_HOST = 'patentlyv1-pg.postgres.database.azure.com'
     AZ_POSTGRES_PORT = '5432'
     AZ_POSTGRES_PASSWORD = 
+    OPENAPI_MODEL = 'gpt35'
+    OPENAPI_API_VERION = '2024-10-21'
 
 ## Usage:
 ### Download patents to blob

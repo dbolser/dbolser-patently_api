@@ -17,8 +17,9 @@ def download_and_upsert(blob_name, container_client, buffer_name="files_inserted
     is_pending = blob_json["metadata"]["application_status"] == "pending"
 
     abstract = blob_json['metadata']['abstract']
+    keywords = blob_json['metadata']['keywords']
 
-    if extract_keywords:
+    if extract_keywords and not len(keywords) > 0 :
         if len(abstract):
             keywords = extract_keywords_with_gpt( abstract[0])
 

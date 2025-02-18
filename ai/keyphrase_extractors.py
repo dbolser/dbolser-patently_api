@@ -1,7 +1,9 @@
 
+import os
 import json
 import time
 from ai.openai import openai_response_with_history
+import logging
 
 
 system_message = '''Your job is to come up with key tags that describe the patent abstract below. 
@@ -20,13 +22,15 @@ def extract_keywords_with_gpt( input_string ):
         "content": input_string + '\n\n ASSISTANT: \n{ "tags": ['  }
         ]
     try:
-        response = openai_response_with_history( history, temperature = 0, model = 'gpt35')
+        response = openai_response_with_history( history, temperature = 0, model = os.getenv("OPENAPI_MODEL"))
     except Exception as e:
         if '429' in str(e):
+            logging.error(f"openai_response_with_history error - throtteling...: {e}")
             time.sleep(60)
             # print('/', end = "")
-            response = openai_response_with_history( history, temperature = 0, model = 'gpt35')
+            response = openai_response_with_history( history, temperature = 0, model = os.getenv("OPENAPI_MODEL"))
         else:
+            logging.error(f"openai_response_with_history error: {e}")
             return ""
 
     try:
