@@ -1,0 +1,666 @@
+invalid input syntax for type date: "None"
+LINE 12: ...IRTUAL KEYBOARDS', 'US20250046036A1', '20250206', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...DATA CONTROLLERS', 'US20250044930A1', '20250206', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ONTENT RETRIEVAL', 'US20240020345A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ed with a Sample', 'US20240035019A1', '20240201', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ions on a Device', 'US20240070488A1', '20240229', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...-CD19 ANTIBODIES', 'US20240018268A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TER RADIOTHERAPY', 'US20240021315A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...r Gene Cell Line', 'US20240076332A1', '20240307', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...LYMERIC SEGMENTS', 'US20240108736A1', '20240404', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...mes In Real-Time', 'US20240152973A1', '20240509', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ODUCING HYDROGEN', 'US20240228273A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ensitive Latches', 'US20240232501A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... Alarm Apparatus', 'US20240235175A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...THOD FOR FILLING', 'US20240317565A1', '20240926', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ATMENT OF CANCER', 'US20240294505A1', '20240905', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ule Inhibitor...', 'US20240293398A1', '20240905', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...T TISSUE IMAGING', 'US20240268937A1', '20240815', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...T SHUTTER SYSTEM', 'US20240238617A1', '20240718', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NTAL IMPLANT SET', 'US20240225792A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...PROCESSING A WEB', 'US20240262645A1', '20240808', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ITTING A SIGNAL.', 'US20240340029A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...resist developer', 'US20240219842A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...UCTING MATERIALS', 'US20240253023A1', '20240801', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... film containers', 'US20240217688A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... SECURING DEVICE', 'US20240218914A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RDIZED DOCUMENTS', 'US20240232515A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...YSTEM AND METHOD', 'US20240229755A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NG RAIL LAUNCHER', 'US20240328752A1', '20241003', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...], 'EXHAUST DUCT', 'US20240337382A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...GICAL INSTRUMENT', 'US20240016471A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...OF MOBILE WALLET', 'US20240211931A1', '20240627', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...LOWOUT PREVENTER', 'US20240240536A1', '20240718', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TEMS AND METHODS', 'US20240211930A1', '20240627', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... CHARACTERISTICS', 'US20240229398A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...C AUTHENTICATION', 'US20240086505A1', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NUFACTURING SAME', 'US20240082065A1', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NT VEHICLE RULES', 'US20240296456A1', '20240905', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...-BASED MATERIALS', 'US20240139708A1', '20240502', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...tective Immunity', 'US20240245633A1', '20240725', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...IRTUAL KEYBOARDS', 'US20250046036A1', '20250206', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...DATA CONTROLLERS', 'US20250044930A1', '20250206', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TING A FUEL CELL', 'US20240282992A1', '20240822', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NG AND AVOIDANCE', 'US20240048565A1', '20240208', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TOGRAPHY COLUMNS', 'US20240100450A9', '20240328', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NG NUCLEIC ACIDS', 'US20240226890A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...t (TDM) programs', 'US20240046297A9', '20240208', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RN SIGNAL SYSTEM', 'US20240123900A1', '20240418', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...H FOLDING HANDLE', 'US20240049631A1', '20240215', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ULATED CONTAINER', 'US20240083660A9', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...G COMMUNICATIONS', 'US20240086856A1', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...Y FOR CABLE TRAY', 'US20240364084A1', '20241031', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ONTENT RETRIEVAL', 'US20240020345A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ed with a Sample', 'US20240035019A1', '20240201', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...E PROGRAM SYSTEM', 'US20240095638A1', '20240321', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ssistant Systems', 'US20240095544A1', '20240321', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...FOAM FORMULATION', 'US20240076463A1', '20240307', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...VE HYBRID PLATES', 'US20240227352A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...HANT COMPOSITION', 'US20240382793A1', '20241121', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...es Encoding Same', 'US20240218340A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... USER INTERFACES', 'US20240151401A9', '20240509', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... IN WATER SUPPLY', 'US20240191311A1', '20240613', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...CONTENT IN FILES', 'US20240330492A1', '20241003', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ions on a Device', 'US20240070488A1', '20240229', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...UCE BRIVARACETAM', 'US20240199541A9', '20240620', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...trical Connector', 'US20240275081A1', '20240815', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ERMINING SOILING', 'US20240254673A1', '20240801', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... USER IN A TOPIC', 'US20240233567A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...MMUNOTHERAPEUTIC', 'US20240181010A1', '20240606', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...-CD19 ANTIBODIES', 'US20240018268A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RELATED DISEASES', 'US20240261378A1', '20240808', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...'ASSEMBLY BLOCKS', 'US20240165527A1', '20240523', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ations of cancer', 'US20240197755A1', '20240620', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TER RADIOTHERAPY', 'US20240021315A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...c Tile Seam Nail', 'US20240229847A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...r Gene Cell Line', 'US20240076332A1', '20240307', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ATMENT OF TUMORS', 'US20240226239A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...LYMERIC SEGMENTS', 'US20240108736A1', '20240404', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...mes In Real-Time', 'US20240152973A1', '20240509', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...lear Power Plant', 'US20240274307A1', '20240815', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ODUCING HYDROGEN', 'US20240228273A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ensitive Latches', 'US20240232501A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... Alarm Apparatus', 'US20240235175A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...THOD FOR FILLING', 'US20240317565A1', '20240926', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ATMENT OF CANCER', 'US20240294505A1', '20240905', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ule Inhibitor...', 'US20240293398A1', '20240905', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...T TISSUE IMAGING', 'US20240268937A1', '20240815', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...T SHUTTER SYSTEM', 'US20240238617A1', '20240718', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NTAL IMPLANT SET', 'US20240225792A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...PROCESSING A WEB', 'US20240262645A1', '20240808', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...INTENANCE SYSTEM', 'US20240200108A1', '20240620', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...biofilm additive', 'US20240148932A1', '20240509', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ITTING A SIGNAL.', 'US20240340029A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...resist developer', 'US20240219842A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...UCTING MATERIALS', 'US20240253023A1', '20240801', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ITTING A SIGNAL.', 'US20240340029A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...resist developer', 'US20240219842A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...UCTING MATERIALS', 'US20240253023A1', '20240801', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... film containers', 'US20240217688A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... SECURING DEVICE', 'US20240218914A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RDIZED DOCUMENTS', 'US20240232515A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...YSTEM AND METHOD', 'US20240229755A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ITTING A SIGNAL.', 'US20240340029A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...resist developer', 'US20240219842A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...UCTING MATERIALS', 'US20240253023A1', '20240801', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... film containers', 'US20240217688A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... SECURING DEVICE', 'US20240218914A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RDIZED DOCUMENTS', 'US20240232515A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ITTING A SIGNAL.', 'US20240340029A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...resist developer', 'US20240219842A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...UCTING MATERIALS', 'US20240253023A1', '20240801', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... film containers', 'US20240217688A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... SECURING DEVICE', 'US20240218914A1', '20240704', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RDIZED DOCUMENTS', 'US20240232515A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...YSTEM AND METHOD', 'US20240229755A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NG RAIL LAUNCHER', 'US20240328752A1', '20241003', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...], 'EXHAUST DUCT', 'US20240337382A1', '20241010', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...GICAL INSTRUMENT', 'US20240016471A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...OF MOBILE WALLET', 'US20240211931A1', '20240627', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...LOWOUT PREVENTER', 'US20240240536A1', '20240718', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TEMS AND METHODS', 'US20240211930A1', '20240627', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ... CHARACTERISTICS', 'US20240229398A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...C AUTHENTICATION', 'US20240086505A1', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NUFACTURING SAME', 'US20240082065A1', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NT VEHICLE RULES', 'US20240296456A1', '20240905', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...-BASED MATERIALS', 'US20240139708A1', '20240502', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...tective Immunity', 'US20240245633A1', '20240725', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...IRTUAL KEYBOARDS', 'US20250046036A1', '20250206', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...DATA CONTROLLERS', 'US20250044930A1', '20250206', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TING A FUEL CELL', 'US20240282992A1', '20240822', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NG AND AVOIDANCE', 'US20240048565A1', '20240208', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...TOGRAPHY COLUMNS', 'US20240100450A9', '20240328', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...NG NUCLEIC ACIDS', 'US20240226890A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...t (TDM) programs', 'US20240046297A9', '20240208', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...RN SIGNAL SYSTEM', 'US20240123900A1', '20240418', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...H FOLDING HANDLE', 'US20240049631A1', '20240215', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ULATED CONTAINER', 'US20240083660A9', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...G COMMUNICATIONS', 'US20240086856A1', '20240314', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...Y FOR CABLE TRAY', 'US20240364084A1', '20241031', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ONTENT RETRIEVAL', 'US20240020345A1', '20240118', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ed with a Sample', 'US20240035019A1', '20240201', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...E PROGRAM SYSTEM', 'US20240095638A1', '20240321', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...ssistant Systems', 'US20240095544A1', '20240321', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...FOAM FORMULATION', 'US20240076463A1', '20240307', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...VE HYBRID PLATES', 'US20240227352A1', '20240711', 'None', '1...
+                                                              ^
+
+invalid input syntax for type date: "None"
+LINE 12: ...HANT COMPOSITION', 'US20240382793A1', '20241121', 'None', '1...
+                                                              ^
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: SSL SYSCALL error: Success
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.178.122.17", user "patentlyAdmin", database "patents", no encryption
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+SSL SYSCALL error: Connection reset by peer
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.178.122.17", user "patentlyAdmin", database "patents", no encryption
+
+malformed array literal: "{"compound","Formula I","X1","X2","CRX","N","Y","O","S","Se","NR'","BR'","CR'R"","SiR'R"","R'","R"","alkyl","cycloalkyl","heteroalkyl","heterocycloalkyl","aryl","heteroaryl","deuterium","halogen","alkyl","cycloalkyl","heteroalkyl","heterocycloalkyl","arylalkyl","alkoxy","aryloxy","amino","silyl","alkenyl","cycloalkenyl","heteroalkenyl","alkynyl","acyl","carboxylic acid","ether","ester","nitrile","isonitrile","sulfanyl","sulfinyl","sulfonyl","phosphino","RX","RA","RC","hydrogen","substituent","ring"}"
+LINE 2780: ...on comprising a compound according to claim 1.'], '{"compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"Compounds","Methods of use","Processes","Inhibitors","Complement Factor D","Formula I","Formula I"","Formula I'"","Pharmaceutically acceptable salt","Pharmaceutical composition","Target","Inhibit","Regulate","Complement cascade","Excessive activation","Reduction"}"
+LINE 4881: ...ethod of claim 1, wherein the disorder is AMD.'], '{"Compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"Compounds","Methods of use","Processes","Inhibitors","Complement Factor D","Formula I","Formula I"","Formula I'"","Pharmaceutically acceptable salt","Pharmaceutical composition","Target","Inhibit","Regulate","Complement cascade","Excessive activation","Reduction"}"
+LINE 5322: ...ethod of claim 1, wherein the disorder is AMD.'], '{"Compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+could not translate host name "patentlyv1-pg.postgres.database.azure.com" to address: Temporary failure in name resolution
+
+malformed array literal: "{"M-type ferrite","oxides","Me","Me'","Me"","Co","Ti","Fe","Ba","Sr","Pb","Ti","Zr","Ru","Ir","Mg","Ca","method","making","milling","ferrite precursor compounds","oxide mixture","calcining","oxygen atmosphere","air atmosphere"}"
+LINE 727: ...e comprising the M-type ferrite and a polymer.'], '{"M-type ...
+                                                               ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"compounds","pharmaceutically acceptable salts","R1","R2","hydrogen atom","deuterium atom","R3","COOH group","OH group","R3'","R3"","methyl group","methoxy group","chlorine atom","fluorine atom","cyano group","R4","R5","halogen atom","IMH2 group","C1-C3 alkyl group","C1-C3 alkoxy group","R4 and R5 together","oxo group","═NOCH3 group","C3-C5 cycloalkyl group","R7","R6","phenyl group","fused phenyl group","bicyclic group","heteroaryl group","cycloalkyl group","C3-C6 cycloalkyl (C1-C3) alkyl group","3 to 8 membered-heterocycloalkyl group","C1-C6 alkyl group","phenyl (C1-C2) alkyl group","X","Y","R8","C1-C3 alkyl group","fluoroalkyl group","R9","RIO","RIO'","Rll","cyclopropyl group","n","m","process for preparing","pharmaceutical compositions","inhibitor","degrader","estrogen receptors","ovulatory dysfunction","cancer","endometriosis","osteoporosis","benign prostatic hypertrophy","inflammation"}"
+LINE 21505: ...t thereof, for use in the treatment of cancer.'], '{"compoun...
+                                                                 ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"multi-ply tissue products","non-crosslinked binder","durable","dispersible","Slosh time","less than 2 minutes","less than about 60 seconds","less than about 45 seconds","cross-machine direction (CD) wet tensile strength","greater than about 100 g/3"","increasing wet tensile strength","wet CD tensile strength","negatively effects dispersability","relatively high degree of wet strength","good dispersability"}"
+LINE 1285: ...e pattern is a continuous reticulated pattern.'], '{"multi-p...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"embossed tissue products","multi-ply","consumer preferred physical properties","aesthetically pleasing appearance","line emboss elements","dot emboss elements","different embossing patterns","tensile strength","geometric mean tensile (GMT) strength","first ply","second ply","difference in GMT","20 percent difference","500 g/3"","ply strength"}"
+LINE 821: ...out 10 percent of the second ply surface area.'], '{"embosse...
+                                                               ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"compound","Formula I","structure","X1-X7","Z1","Z2","C","N","BR'","NR'","PR'","O","S","Se","C═O","S═O","SO2","CR'R"","SiR'R"","GeRR"","L","C1","C2","C3","carbon atoms","single bond","double bond","neutral compound","R1","R2","R3","R","R'","R"","RA","RB","hydrogen","substituent","joined","fused","ring","OLEDs","consumer products"}"
+LINE 4776: ...an be joined or fused together to form a ring.'], '{"compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"compounds","pharmaceutically acceptable salts","R1","R2","hydrogen atom","deuterium atom","R3","COOH group","OH group","R3'","R3"","methyl group","methoxy group","chlorine atom","fluorine atom","cyano group","R4","R5","halogen atom","IMH2 group","C1-C3 alkyl group","C1-C3 alkoxy group","R4 and R5 together","oxo group","═NOCH3 group","C3-C5 cycloalkyl group","R7","R6","phenyl group","fused phenyl group","bicyclic group","heteroaryl group","cycloalkyl group","C3-C6 cycloalkyl (C1-C3) alkyl group","3 to 8 membered-heterocycloalkyl group","C1-C6 alkyl group","phenyl (C1-C2) alkyl group","X","Y","R8","C1-C3 alkyl group","fluoroalkyl group","R9","RIO","RIO'","Rll","cyclopropyl group","n","m","process for preparing","pharmaceutical compositions","inhibitor","degrader","estrogen receptors","treatment","ovulatory dysfunction","cancer","endometriosis","osteoporosis","benign prostatic hypertrophy","inflammation"}"
+LINE 21505: ...t thereof, for use in the treatment of cancer.'], '{"compoun...
+                                                                 ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"multi-ply tissue products","non-crosslinked binder","durable","dispersible","Slosh time","less than 2 minutes","less than 60 seconds","less than 45 seconds","cross-machine direction (CD) wet tensile strength","greater than 100 g/3"","wet strength","dispersability"}"
+LINE 1342: ...burst strength from about 150 to about 200 gf.'], '{"multi-p...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"Compounds","Methods of use","Processes","Inhibitors","Complement Factor D","Formula I","Formula I"","Formula I'"","Pharmaceutically acceptable salt","Pharmaceutical composition","Target","Inhibit","Regulate","Complement cascade","Excessive activation","Reduction"}"
+LINE 8187: ..., wherein the disorder is sickle cell disease.'], '{"Compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"M-type ferrite","oxides","Me","Me'","Me"","Co","Ti","Fe","Ba","Sr","Pb","Ti","Zr","Ru","Ir","Mg","Ca","method","making","milling","ferrite precursor compounds","oxide mixture","calcining","oxygen atmosphere","air atmosphere"}"
+LINE 727: ...e comprising the M-type ferrite and a polymer.'], '{"M-type ...
+                                                               ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"compounds","pharmaceutically acceptable salts","R1","R2","hydrogen atom","deuterium atom","R3","COOH group","OH group","R3'","R3"","methyl group","methoxy group","chlorine atom","fluorine atom","cyano group","R4","R5","halogen atom","IMH2 group","C1-C3 alkyl group","C1-C3 alkoxy group","R4 and R5 together","oxo group","═NOCH3 group","C3-C5 cycloalkyl group","R7","R6","phenyl group","fused phenyl group","bicyclic group","heteroaryl group","cycloalkyl group","C3-C6 cycloalkyl (C1-C3) alkyl group","3 to 8 membered-heterocycloalkyl group","C1-C6 alkyl group","phenyl (C1-C2) alkyl group","X","Y","R8","C1-C3 alkyl group","fluoroalkyl group","R9","RIO","RIO'","Rll","cyclopropyl group","n","m","process for preparing","pharmaceutical compositions","inhibitor","degrader","estrogen receptors","treatment","ovulatory dysfunction","cancer","endometriosis","osteoporosis","benign prostatic hypertrophy","inflammation"}"
+LINE 21505: ...t thereof, for use in the treatment of cancer.'], '{"compoun...
+                                                                 ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"compounds of formula (I)","pharmaceutically acceptable salts","R1","R2","R3","R3'","R3"","R4","R41","R5","R6","X","Y","R7","R8","R9","estrogen receptors","ovulatory dysfunction","cancer","endometriosis","osteoporosis","benign prostatic hypertrophy","inflammation","process for preparing","pharmaceutical compositions","inhibitor","degrader"}"
+LINE 14373: ...t thereof, for use in the treatment of cancer.'], '{"compoun...
+                                                                 ^
+DETAIL:  Unexpected array element.
+
+malformed array literal: "{"Compounds","Methods of use","Processes","Inhibitors","Complement Factor D","Formula I","Formula I"","Formula I'"","Pharmaceutically acceptable salt","Pharmaceutical composition","Target","Inhibit","Regulate","Complement cascade","Excessive activation","Reduction"}"
+LINE 8071: ...of, and a pharmaceutically acceptable carrier.'], '{"Compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
