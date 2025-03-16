@@ -58,5 +58,5 @@ if __name__ == "__main__":
 
     to_process = queue - processed  # Skip already processed
 
-    with ThreadPoolExecutor(max_workers=2) as executor:
+    with ThreadPoolExecutor(max_workers=10) as executor:
         executor.map(process_url, to_process)
