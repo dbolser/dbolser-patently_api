@@ -4,59 +4,58 @@ import logging
 import threading
 import time
 import os
-lock = threading.Lock() 
 
-logging.basicConfig(level=logging.ERROR)
+lock = threading.Lock()
+
+logging.basicConfig(level=logging.INFO)
 load_dotenv()
 azure_connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 
 from processing.uspto import process_single_file
 
+def read_file_lines(filename):
+    """Safely read lines from a file with a lock."""
+    with lock:
+        with open(filename, "r") as f:
+            return {x.strip() for x in f.readlines()}
+
+def append_to_file(filename, content):
+    """Safely append a line to a file with a lock."""
+    with lock:
+        with open(filename, "a") as f:
+            f.write(content + "\n")
 
 def process_url(url):
-    start_time = time.time()  # Start timer
-    url = url.strip()
-    worker_id = os.getpid()  # Get worker ID (useful for debugging)
-    
-    with lock:
-        with open("processed.txt", "r") as f:
-            processed = {x.strip() for x in f.readlines()}
-        
-        with open("started.txt", "r") as f:
-            started = {x.strip() for x in f.readlines()}
+    start_time = time.time()
+    worker_id = threading.get_ident()
 
-    if url in processed:
+    if url in read_file_lines("processed.txt"):
         logging.info(f"Worker {worker_id}: Skipping {url} (already processed)")
         return
 
-    if url in started:
+    if url in read_file_lines("started.txt"):
         logging.info(f"Worker {worker_id}: Skipping {url} (already started)")
         return
 
-    logging.error(f"Worker {worker_id}: Processing {url}")
+    logging.info(f"Worker {worker_id}: Processing {url}")
+    append_to_file("started.txt", url)
 
-    with lock:
-        with open("started.txt", "a") as f:
-            f.write(url + "\n")
+    try:
+        process_single_file(url, origin="remote")
+    except Exception as e:
+        logging.error(f"Worker {worker_id}: Error processing {url}: {e}")
+        return
 
-    process_single_file(url, origin="remote")  # Your existing function
-
-    elapsed_time = time.time() - start_time  # Compute execution time
-
-    with lock:
-        with open("processed.txt", "a") as f:
-            f.write(url + "\n")
+    elapsed_time = time.time() - start_time
+    append_to_file("processed.txt", url)
 
     logging.info(f"Worker {worker_id}: Finished {url} in {elapsed_time:.2f}s")
 
 if __name__ == "__main__":
-    with open("grants.txt", "r") as f:
-        queue = {x.strip() for x in f.readlines()}
+    queue = read_file_lines("grants.txt")
+    processed = read_file_lines("processed.txt")
 
-    with open("processed.txt", "r") as f:
-        processed = {x.strip() for x in f.readlines()}
+    to_process = queue - processed
 
-    to_process = queue - processed  # Skip already processed
-
-    with ThreadPoolExecutor(max_workers=10) as executor:
+    with ThreadPoolExecutor(max_workers=50) as executor:
         executor.map(process_url, to_process)
