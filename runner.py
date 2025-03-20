@@ -7,7 +7,7 @@ import os
 
 lock = threading.Lock()
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.ERROR)
 load_dotenv()
 azure_connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 
@@ -57,5 +57,5 @@ if __name__ == "__main__":
 
     to_process = queue - processed
 
-    with ThreadPoolExecutor(max_workers=50) as executor:
+    with ThreadPoolExecutor(max_workers=30) as executor:
         executor.map(process_url, to_process)
