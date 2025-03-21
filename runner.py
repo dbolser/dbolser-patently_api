@@ -22,7 +22,7 @@ def read_file_lines(filename):
 def append_to_file(filename, content):
     """Safely append a line to a file with a lock."""
     with lock:
-        with open(filename, "a") as f:
+        with open(filename, "a", buffering=1) as f:
             f.write(content + "\n")
 
 def process_url(url):
@@ -41,6 +41,7 @@ def process_url(url):
     append_to_file("started.txt", url)
 
     try:
+        logging.error(f"Worker {worker_id}: Starts processing {url}")
         process_single_file(url, origin="remote")
     except Exception as e:
         logging.error(f"Worker {worker_id}: Error processing {url}: {e}")
@@ -49,7 +50,7 @@ def process_url(url):
     elapsed_time = time.time() - start_time
     append_to_file("processed.txt", url)
 
-    logging.info(f"Worker {worker_id}: Finished {url} in {elapsed_time:.2f}s")
+    logging.error(f"Worker {worker_id}: Finished {url} in {elapsed_time:.2f}s")
 
 if __name__ == "__main__":
     queue = read_file_lines("grants.txt")
@@ -57,5 +58,5 @@ if __name__ == "__main__":
 
     to_process = queue - processed
 
-    with ThreadPoolExecutor(max_workers=30) as executor:
+    with ThreadPoolExecutor(max_workers=1) as executor:
         executor.map(process_url, to_process)
