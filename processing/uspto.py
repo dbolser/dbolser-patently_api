@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import concurrent.futures
+import time
 
 load_dotenv()
 import logging
@@ -13,6 +14,7 @@ from pydantic import BaseModel, Field
 from bs4 import BeautifulSoup
 
 from typing import List
+from urllib.parse import urlparse
 
 
 from azure.storage.blob import BlobServiceClient
@@ -640,7 +642,10 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
         xml_text = load_filename(filename)
         xml_splits = split_files([xml_text])
 
-    logging.error(f"Processing {len(xml_splits)} patent submissions in parallel")
+    start_time =  time.time() 
+    parsed_url = urlparse(filename)
+    fname = os.path.basename(parsed_url.path)
+    logging.error(f"Processing {len(xml_splits)} patent submissions from {fname} in parallel since {start_time}")
 
     failed = []
     
@@ -651,7 +656,7 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
         for n, future in enumerate(concurrent.futures.as_completed(futures)):
             if n % 100 == 0 and n>0:
                 logging.error(
-                    f"Processing {n} of {len(xml_splits)}: {int(100*n/len(xml_splits))}%"
+                    f"Processing {n} of {len(xml_splits)}: {int(100*n/len(xml_splits))}% from {fname} since {start_time}"
                 )            
             try:
                 application_number = future.result()
@@ -663,8 +668,8 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
                  failed.append(e)
                  
 
-    logging.error(f"Finished processing {len(xml_splits)} patent submissions")
-    if len(failed)>0:
+    logging.error(f"Finished processing {len(xml_splits)} patent submissions from {fname}, duration: {time.time() - start_time:.2f}s")
+    if len(failed) > 0:
         logging.error(f"Failed to process {len(failed)} submissions")
 
 
