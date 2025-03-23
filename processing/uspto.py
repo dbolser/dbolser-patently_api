@@ -598,11 +598,11 @@ def process_single_patent(xml_split, upload_to_vdb):
     try:
         res = parse_individual_xml_block(xml_split)
         if res is None:
-            logging.error("process_single_patent: Failed to process a patent (parse_individual_xml_block returned None)")
+            # logging.error("process_single_patent: Failed to process a patent (parse_individual_xml_block returned None)")
             # logging.error(xml_split) usualy these are dtd blocks which we are ignoring atm.
             return None
 
-        logging.error(f"Processing {res.application_number}/{res.publication_number}")
+        logging.info(f"Processing {res.application_number}/{res.publication_number}")
         storage_object = get_storage_object(res)
         save_json_remote(
             f"{res.application_number}/{res.publication_number}", storage_object
