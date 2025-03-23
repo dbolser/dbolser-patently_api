@@ -642,11 +642,13 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
         xml_text = load_filename(filename)
         xml_splits = split_files([xml_text])
 
-    start_time =  time.time() 
     parsed_url = urlparse(filename)
     fname = os.path.basename(parsed_url.path)
-    logging.error(f"Processing {len(xml_splits)} patent submissions from {fname} in parallel since {start_time}")
-
+    start_time =  time.time() 
+    logging.error(
+        f"Starting parallel processing of {len(xml_splits)} patent submissions from '{fname}' "
+        f"at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(start_time))}"
+    )
     failed = []
     
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -654,10 +656,14 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
         futures = [executor.submit(process_single_patent, xml_split, upload_to_vdb) for xml_split in xml_splits]
 
         for n, future in enumerate(concurrent.futures.as_completed(futures)):
-            if n % 100 == 0 and n>0:
+            batch_start_time = time.time()
+            if n % 1000 == 0 and n>0:
+                batch_duration = time.time() - batch_start_time
+                patents_per_second = n / batch_duration
                 logging.error(
-                    f"Processing {n} of {len(xml_splits)}: {int(100*n/len(xml_splits))}% from {fname} since {start_time}"
-                )            
+                    f"Processing {n}/{len(xml_splits)} ({int(100 * n / len(xml_splits))}%) "
+                    f"from {fname} — batch duration: {batch_duration:.2f}s, speed: {patents_per_second:.2f} patents/sec"
+                )    
             try:
                 application_number = future.result()
                 # if application_number is None:
@@ -667,10 +673,15 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
                  logging.error(e)
                  failed.append(e)
                  
-
-    logging.error(f"Finished processing {len(xml_splits)} patent submissions from {fname}, duration: {time.time() - start_time:.2f}s")
+    duration = time.time() - start_time
+    patents_per_second = len(xml_splits) / duration
+    logging.error(
+        f"Finished processing {len(xml_splits)} patent submissions from '{fname}' "
+        f"in {duration:.2f}s — speed: {patents_per_second:.2f} patents/sec"
+    )    
     if len(failed) > 0:
         logging.error(f"Failed to process {len(failed)} submissions")
+    return len(xml_splits), len(failed)
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ def process_url(url):
 
     try:
         logging.error(f"Worker {worker_id}: Starts processing {url}")
-        process_single_file(url, origin="remote")
+        total_patents, failed =process_single_file(url, origin="remote")
     except Exception as e:
         logging.error(f"Worker {worker_id}: Error processing {url}: {e}")
         return
@@ -50,7 +50,7 @@ def process_url(url):
     elapsed_time = time.time() - start_time
     append_to_file("processed.txt", url)
 
-    logging.error(f"Worker {worker_id}: Finished {url} in {elapsed_time:.2f}s")
+    logging.error(f"Worker {worker_id}: Finished {url} in {elapsed_time:.2f}s, {total_patents} patents, {failed} failed, speed: {total_patents / elapsed_time:.2f} patents/s")
 
 if __name__ == "__main__":
     queue = read_file_lines("grants.txt")
@@ -58,5 +58,5 @@ if __name__ == "__main__":
 
     to_process = queue - processed
 
-    with ThreadPoolExecutor(max_workers=25) as executor:
+    with ThreadPoolExecutor(max_workers=30) as executor:
         executor.map(process_url, to_process)
