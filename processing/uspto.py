@@ -33,7 +33,7 @@ AZURE_BLOB_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER") #"usptodev" #"u
 
 ENABLE_EMBEDDING_GENERATION = False
 ENABLE_KEYWORD_EXTRACTION = False
-NUM_WORKERS = 20
+NUM_WORKERS = 50
 
 class ReferentialDocument(BaseModel):
     publication_number: Optional[str] = None
@@ -646,7 +646,7 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
     fname = os.path.basename(parsed_url.path)
     start_time =  time.time() 
     logging.error(
-        f"Starting parallel processing of {len(xml_splits)} patent submissions from '{fname}' "
+        f"Starting processing of {len(xml_splits)} patent submissions from '{fname}' "
         f"at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(start_time))}"
     )
     failed = []
@@ -656,15 +656,10 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
         futures = [executor.submit(process_single_patent, xml_split, upload_to_vdb) for xml_split in xml_splits]
 
         for n, future in enumerate(concurrent.futures.as_completed(futures)):
-            batch_start_time = time.time()
             if n % 2000 == 0 and n > 0:
-                batch_duration = time.time() - batch_start_time
-                if batch_duration == 0:
-                    batch_duration = 0.0001
-                patents_per_second = n / batch_duration
                 logging.error(
                     f"Processing {n}/{len(xml_splits)} ({int(100 * n / len(xml_splits))}%) "
-                    f"from {fname} — batch duration: {batch_duration:.2f}s, speed: {patents_per_second:.2f} patents/sec"
+                    f"at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(start_time))}"
                 )    
             try:
                 application_number = future.result()

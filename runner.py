@@ -42,7 +42,10 @@ def process_url(url):
     try:
         parsed_url = urlparse(url)  
         fname = os.path.basename(parsed_url.path)
-        logging.error(f"Worker {worker_id}: Start processing {fname}")
+        logging.error(
+            f"Worker {worker_id}: Start processing {fname} "
+            f"at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(start_time))}"
+        )
         total_patents, failed =process_single_file(url, origin="remote")
     except Exception as e:
         logging.error(f"Worker {worker_id}: Error processing {url}: {e}")
@@ -62,5 +65,5 @@ if __name__ == "__main__":
 
     to_process = queue - processed
 
-    with ThreadPoolExecutor(max_workers=30) as executor:
+    with ThreadPoolExecutor(max_workers=20) as executor:
         executor.map(process_url, to_process)
