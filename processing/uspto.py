@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+import concurrent.futures
 
 load_dotenv()
 import logging
@@ -28,6 +29,9 @@ CONNECTION_STRING = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 AZURE_BLOB_SERVICE_CLIENT = BlobServiceClient.from_connection_string(CONNECTION_STRING)
 AZURE_BLOB_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER") #"usptodev" #"usptoprod"
 
+ENABLE_EMBEDDING_GENERATION = False
+ENABLE_KEYWORD_EXTRACTION = False
+NUM_WORKERS = 20
 
 class ReferentialDocument(BaseModel):
     publication_number: Optional[str] = None
@@ -275,12 +279,12 @@ def parse_uspto_file(bs, keep_log: bool = False):
 
     if not sections:
         re_classification = re.compile(
-            "(?P<section>[A-Z])"
-            + "(?P<class>[0-9]{2})"
-            + "(?P<subclass>[A-Z])"
-            + "\s?(?P<maingroup>[0-9]{1,4})"
-            + "\s?/\s?"
-            + "(?P<subgroup>[0-9]{2,6})"
+            r"(?P<section>[A-Z])"
+            + r"(?P<class>[0-9]{2})"
+            + r"(?P<subclass>[A-Z])"
+            + r"\s?(?P<maingroup>[0-9]{1,4})"
+            + r"\s?/\s?"
+            + r"(?P<subgroup>[0-9]{2,6})"
         )
         re_classification_tag = re.compile(
             "(classification-ipc(r)?)|(classification-cpc(-text)?)"
@@ -443,12 +447,14 @@ def get_storage_object(
     element: Publication,
     keys_to_embed=["abstract", "publication_title"],  # , "application_type", "claims"],
     keys_to_drop=[],
-    extract_keywords = True
+    extract_keywords = ENABLE_KEYWORD_EXTRACTION,  # done in future by enginuity-cronjob
+    generate_embedding = ENABLE_EMBEDDING_GENERATION, # done by enginuiy-cronjob
 ):
     """Inserts a patent into the collection."""
     json_object = element.model_dump()
-    text = embedding_text_extractor(json_object, keys_to_embed)
-    vector = get_embedding(text)
+    if generate_embedding:
+        text = embedding_text_extractor(json_object, keys_to_embed)
+        vector = get_embedding(text)
     # drop keys
     for key in keys_to_drop:
         json_object.pop(key, None)
@@ -464,14 +470,25 @@ def get_storage_object(
     metadata = fixDict(json_object)
     metadata.pop("referential_documents")
 
-    data = [
-        {
-            "_id": element.application_number,
-            "path": f"{element.application_number}/{element.publication_number}",
-            "values": vector,
-            "metadata": metadata,
-        }
-    ]
+    if generate_embedding:
+        data = [
+            {
+                "_id": element.application_number,
+                "path": f"{element.application_number}/{element.publication_number}",
+                "values": vector,
+                "metadata": metadata,
+            }
+        ]
+    else:
+        data = [
+            {
+                "_id": element.application_number,
+                "path": f"{element.application_number}/{element.publication_number}",
+                "values": None,
+                "metadata": metadata,
+            }
+        ]
+
     # res = myIndex.upsert(vectors=data)
     return data
 
@@ -576,8 +593,46 @@ def save_json_remote(
     blob_client = container_client.get_blob_client(file_name)
     blob_client.upload_blob(json.dumps(data), overwrite=overwrite)
 
+def process_single_patent(xml_split, upload_to_vdb):
+    """Processes a single patent XML block."""
+    try:
+        res = parse_individual_xml_block(xml_split)
+        if res is None:
+            logging.error("process_single_patent: Failed to process a patent (parse_individual_xml_block returned None)")
+            # logging.error(xml_split) usualy these are dtd blocks which we are ignoring atm.
+            return None
 
-def process_single_file(filename, origin="remote", upload_to_vdb = True):
+        logging.error(f"Processing {res.application_number}/{res.publication_number}")
+        storage_object = get_storage_object(res)
+        save_json_remote(
+            f"{res.application_number}/{res.publication_number}", storage_object
+        )
+        if upload_to_vdb:
+            document_data = storage_object[0]
+            is_pending = document_data["metadata"]["application_status"] == "pending"
+            insert_or_replace_document_pg(document_data, is_pending)
+
+        return res.application_number  # return success indicator
+
+    except Exception as e:
+        logging.error(f"process_single_patent: Failed to process a patent")
+        if res and hasattr(res, "application_number"):
+            logging.error(f"process_single_patent failing application_number: {res.application_number}")
+        logging.error(f"Exception type: {type(e).__name__}")
+        logging.error(f"Exception message: {str(e)}")
+        # logging.error(f"xml_split causing the error:\n {xml_split}") #additionally log xml-content
+        return None
+
+def process_single_file(filename, origin="remote", upload_to_vdb=True, max_workers=NUM_WORKERS):
+    """
+    Processes a ZIP file or a single XML file, handling multiple patents in parallel.
+
+    Args:
+        filename (str): The URL to the ZIP file or the path to the local XML file.
+        origin (str, optional): "remote" for ZIP files from a URL, "local" for a local XML file. Defaults to "remote".
+        upload_to_vdb (bool, optional): Whether to upload data to the vector database. Defaults to True.
+        max_workers (int, optional): The maximum number of worker threads for parallel processing. Defaults to 4.
+    """
     if origin == "remote":
         xml_texts = load_and_extract_all_xmls_from_zip(filename)
         xml_splits = split_files(xml_texts)
@@ -585,43 +640,36 @@ def process_single_file(filename, origin="remote", upload_to_vdb = True):
         xml_text = load_filename(filename)
         xml_splits = split_files([xml_text])
 
-    responses = []
+    logging.error(f"Processing {len(xml_splits)} patent submissions in parallel")
+
     failed = []
-    n = 1
-    for elm in xml_splits:
-        if n % 100 == 0:
-            logging.error(
-                f"Processing {n} of {len(xml_splits)}: {int(100*n/len(xml_splits))}%"
-            )
-        try:
-            res = parse_individual_xml_block(elm)
-            if res is None:
-                continue
+    
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+        # Process each XML block in parallel
+        futures = [executor.submit(process_single_patent, xml_split, upload_to_vdb) for xml_split in xml_splits]
 
-            storage_object = get_storage_object(res)
-            save_json_remote(
-                f"{res.application_number}/{res.publication_number}", storage_object
-            )
-            if upload_to_vdb == True:
-                document_data = storage_object[0]
-                # logging.error(f"process_single_file {res.application_number}")
-                is_pending = document_data["metadata"]["application_status"] == "pending"
-                insert_or_replace_document_pg(document_data, is_pending)
-                # logging.error(f"process_single_file {res.application_number} updload to vdb done")
+        for n, future in enumerate(concurrent.futures.as_completed(futures)):
+            if n % 100 == 0 and n>0:
+                logging.error(
+                    f"Processing {n} of {len(xml_splits)}: {int(100*n/len(xml_splits))}%"
+                )            
+            try:
+                application_number = future.result()
+                # if application_number is None:
+                    # logging.error(f"process_single_file: Failed to process one patent submission")
+            except Exception as e:
+                 logging.error(f"process_single_file: exception processing a patent")
+                 logging.error(e)
+                 failed.append(e)
+                 
 
-            # print(res)
-
-            n += 1
-        except Exception as e:
-            logging.error(f"process_single_file: Failed to process {n} of {len(xml_splits)}")
-            logging.error(e)
-            failed.append(elm)
-            if res and res.application_number:
-                logging.error(f"process_single_file failing application_number: {res.application_number}")
-            continue
+    logging.error(f"Finished processing {len(xml_splits)} patent submissions")
+    if len(failed)>0:
+        logging.error(f"Failed to process {len(failed)} submissions")
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)  # Set the desired logging level
     process_single_file(
         "https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2024/ipa240125.zip",
         origin="remote",
