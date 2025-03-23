@@ -674,7 +674,7 @@ https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa1908
 https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190808.zip
 https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190808_r1.zip
 https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190815.zip
-https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190815_r1.
+https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190815_r1.zip
 https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190815_r2.zip
 https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190822.zip
 https://bulkdata.uspto.gov/data/patent/application/redbook/fulltext/2019/ipa190822_r1.zip
