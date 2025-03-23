@@ -657,8 +657,10 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
 
         for n, future in enumerate(concurrent.futures.as_completed(futures)):
             batch_start_time = time.time()
-            if n % 1000 == 0 and n>0:
+            if n % 2000 == 0 and n > 0:
                 batch_duration = time.time() - batch_start_time
+                if batch_duration == 0:
+                    batch_duration = 0.0001
                 patents_per_second = n / batch_duration
                 logging.error(
                     f"Processing {n}/{len(xml_splits)} ({int(100 * n / len(xml_splits))}%) "
@@ -666,14 +668,16 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
                 )    
             try:
                 application_number = future.result()
-                # if application_number is None:
-                    # logging.error(f"process_single_file: Failed to process one patent submission")
+                if application_number is None:
+                    logging.info(f"process_single_file: Failed to process one patent submission")
             except Exception as e:
                  logging.error(f"process_single_file: exception processing a patent")
                  logging.error(e)
                  failed.append(e)
                  
     duration = time.time() - start_time
+    if duration == 0:
+        duration = 0.0001
     patents_per_second = len(xml_splits) / duration
     logging.error(
         f"Finished processing {len(xml_splits)} patent submissions from '{fname}' "

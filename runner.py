@@ -4,6 +4,7 @@ import logging
 import threading
 import time
 import os
+from urllib.parse import urlparse
 
 lock = threading.Lock()
 
@@ -37,20 +38,23 @@ def process_url(url):
         logging.info(f"Worker {worker_id}: Skipping {url} (already started)")
         return
 
-    logging.info(f"Worker {worker_id}: Processing {url}")
     append_to_file("started.txt", url)
-
     try:
-        logging.error(f"Worker {worker_id}: Starts processing {url}")
+        parsed_url = urlparse(url)  
+        fname = os.path.basename(parsed_url.path)
+        logging.error(f"Worker {worker_id}: Start processing {fname}")
         total_patents, failed =process_single_file(url, origin="remote")
     except Exception as e:
         logging.error(f"Worker {worker_id}: Error processing {url}: {e}")
         return
 
     elapsed_time = time.time() - start_time
+    if elapsed_time == 0:
+        elapsed_time = 0.01
+    patents_per_second = total_patents / elapsed_time
     append_to_file("processed.txt", url)
 
-    logging.error(f"Worker {worker_id}: Finished {url} in {elapsed_time:.2f}s, {total_patents} patents, {failed} failed, speed: {total_patents / elapsed_time:.2f} patents/s")
+    logging.error(f"Worker {worker_id}: Finished {fname} in {elapsed_time:.2f}s, {total_patents} patents, {failed} failed, speed: {patents_per_second:.2f} patents/s")
 
 if __name__ == "__main__":
     queue = read_file_lines("grants.txt")
@@ -58,5 +62,5 @@ if __name__ == "__main__":
 
     to_process = queue - processed
 
-    with ThreadPoolExecutor(max_workers=30) as executor:
+    with ThreadPoolExecutor(max_workers=1) as executor:
         executor.map(process_url, to_process)
