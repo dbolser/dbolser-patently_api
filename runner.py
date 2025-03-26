@@ -14,6 +14,19 @@ azure_connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 
 from processing.uspto import process_single_file
 
+def construct_uspto_url(file_name):
+    # Determine the type (application or grant)
+    file_type = "application" if file_name.startswith("ipa") else "grant"
+    
+    # Extract the year and handle pre-2000 years
+    year_prefix = "19" if int(file_name[3:5]) > 50 else "20"
+    year = year_prefix + file_name[3:5]
+    
+    # Build the final URL
+    url = f"https://bulkdata.uspto.gov/data/patent/{file_type}/redbook/fulltext/{year}/{file_name}"
+    return url
+
+
 def read_file_lines(filename):
     """Safely read lines from a file with a lock."""
     with lock:
@@ -60,10 +73,13 @@ def process_url(url):
     logging.error(f"Worker {worker_id}: Finished {fname} in {elapsed_time:.2f}s, {total_patents} patents, {failed} failed, speed: {patents_per_second:.2f} patents/s")
 
 if __name__ == "__main__":
-    queue = read_file_lines("grants.txt")
-    processed = read_file_lines("processed.txt")
+    files = read_file_lines("grants.txt")
+    queue = [construct_uspto_url(file_name) for file_name in files]
 
-    to_process = queue - processed
+    processed = set(read_file_lines("processed.txt"))
+    
+    to_process = [url for url in queue if url not in processed]
+    to_process.sort(key=lambda url: int(url.split("/")[-2]), reverse=True)
 
     with ThreadPoolExecutor(max_workers=32) as executor:
         executor.map(process_url, to_process)

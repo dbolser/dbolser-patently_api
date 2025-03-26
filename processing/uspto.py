@@ -625,24 +625,24 @@ def process_single_patent(xml_split, upload_to_vdb):
         # logging.error(f"xml_split causing the error:\n {xml_split}") #additionally log xml-content
         return None
 
-def process_single_file(filename, origin="remote", upload_to_vdb=True, max_workers=NUM_WORKERS):
+def process_single_file(url, origin="remote", upload_to_vdb=True, max_workers=NUM_WORKERS):
     """
     Processes a ZIP file or a single XML file, handling multiple patents in parallel.
 
     Args:
-        filename (str): The URL to the ZIP file or the path to the local XML file.
+        url (str): The URL to the ZIP file or the path to the local XML file.
         origin (str, optional): "remote" for ZIP files from a URL, "local" for a local XML file. Defaults to "remote".
         upload_to_vdb (bool, optional): Whether to upload data to the vector database. Defaults to True.
         max_workers (int, optional): The maximum number of worker threads for parallel processing. Defaults to 4.
     """
     if origin == "remote":
-        xml_texts = load_and_extract_all_xmls_from_zip(filename)
+        xml_texts = load_and_extract_all_xmls_from_zip(url)
         xml_splits = split_files(xml_texts)
     else:
-        xml_text = load_filename(filename)
+        xml_text = load_filename(url)
         xml_splits = split_files([xml_text])
 
-    parsed_url = urlparse(filename)
+    parsed_url = urlparse(url)
     fname = os.path.basename(parsed_url.path)
     start_time =  time.time() 
     logging.error(
@@ -659,7 +659,7 @@ def process_single_file(filename, origin="remote", upload_to_vdb=True, max_worke
             if n % 2000 == 0 and n > 0:
                 logging.error(
                     f"Processing {n}/{len(xml_splits)} ({int(100 * n / len(xml_splits))}%) "
-                    f"at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(start_time))}"
+                    f"at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time.time()))}"
                 )    
             try:
                 application_number = future.result()
