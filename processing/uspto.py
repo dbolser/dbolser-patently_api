@@ -595,7 +595,7 @@ def save_json_remote(
     blob_client = container_client.get_blob_client(file_name)
     blob_client.upload_blob(json.dumps(data), overwrite=overwrite)
 
-def process_single_patent(xml_split, upload_to_vdb):
+def process_single_patent(xml_split, upload_to_vdb, fname):
     """Processes a single patent XML block."""
     try:
         res = parse_individual_xml_block(xml_split)
@@ -612,7 +612,10 @@ def process_single_patent(xml_split, upload_to_vdb):
         if upload_to_vdb:
             document_data = storage_object[0]
             is_pending = document_data["metadata"]["application_status"] == "pending"
-            insert_or_replace_document_pg(document_data, is_pending)
+            uploaded = insert_or_replace_document_pg(document_data, is_pending, fname)
+            if not uploaded:
+                logging.error(f"{fname}: fnameFailed to upload {res.application_number}/{res.publication_number} to the vector database")
+                return None
 
         return res.application_number  # return success indicator
 
@@ -653,7 +656,7 @@ def process_single_file(url, origin="remote", upload_to_vdb=True, max_workers=NU
     
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
         # Process each XML block in parallel
-        futures = [executor.submit(process_single_patent, xml_split, upload_to_vdb) for xml_split in xml_splits]
+        futures = [executor.submit(process_single_patent, xml_split, upload_to_vdb, fname) for xml_split in xml_splits]
 
         for n, future in enumerate(concurrent.futures.as_completed(futures)):
             if n % 2000 == 0 and n > 0:
@@ -664,9 +667,9 @@ def process_single_file(url, origin="remote", upload_to_vdb=True, max_workers=NU
             try:
                 application_number = future.result()
                 if application_number is None:
-                    logging.info(f"process_single_file: Failed to process one patent submission")
+                    logging.info(f"{fname}: process_single_file: Failed to process one patent submission")
             except Exception as e:
-                 logging.error(f"process_single_file: exception processing a patent")
+                 logging.error(f"{fname}: process_single_file: exception processing a patent")
                  logging.error(e)
                  failed.append(e)
                  
@@ -679,7 +682,7 @@ def process_single_file(url, origin="remote", upload_to_vdb=True, max_workers=NU
         f"in {duration:.2f}s — speed: {patents_per_second:.2f} patents/sec"
     )    
     if len(failed) > 0:
-        logging.error(f"Failed to process {len(failed)} submissions")
+        logging.error(f"Failed to process {len(failed)} submissions from {fname}")
     return len(xml_splits), len(failed)
 
 

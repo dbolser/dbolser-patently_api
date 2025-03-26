@@ -4,6 +4,7 @@ from psycopg2 import sql
 from dotenv import load_dotenv
 import logging
 import os
+import time
 
 load_dotenv()
 
@@ -20,7 +21,7 @@ pg_conn_params = {
 def get_connection():
     return psycopg2.connect(**pg_conn_params)
 
-def insert_or_replace_document_pg(blob_json: dict, is_pending: bool, verbose=False):
+def insert_or_replace_document_pg(blob_json: dict, is_pending: bool, fname, verbose=False):
     document_id = blob_json.get("_id")
     if document_id is None:
         logging.error("The provided document does not have an '_id' field.")
@@ -135,7 +136,8 @@ def insert_or_replace_document_pg(blob_json: dict, is_pending: bool, verbose=Fal
         return True
     
     except Exception as e:
-        logging.error(f"Error inserting or updating document with _id {document_id}: {e}")
+        msg = f"{time.strftime('%Y-%m-%d %H:%M:%S', time.time)}:{fname}: Error inserting or updating document with _id {document_id}: {e}"
+        logging.error(msg)
         with open("error_messages_pg.txt", "a") as f:
-            f.write(str(e) + "\n")
+            f.write(msg + "\n")
         return False
