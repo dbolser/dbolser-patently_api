@@ -609,13 +609,11 @@ def process_single_patent(xml_split, upload_to_vdb, fname):
         save_json_remote(
             f"{res.application_number}/{res.publication_number}", storage_object
         )
+
         if upload_to_vdb:
             document_data = storage_object[0]
             is_pending = document_data["metadata"]["application_status"] == "pending"
-            uploaded = insert_or_replace_document_pg(document_data, is_pending, fname)
-            if not uploaded:
-                logging.error(f"{fname}: fnameFailed to upload {res.application_number}/{res.publication_number} to the vector database")
-                return None
+            insert_or_replace_document_pg(document_data, is_pending)
 
         return res.application_number  # return success indicator
 
