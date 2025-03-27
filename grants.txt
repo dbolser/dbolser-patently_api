@@ -587,7 +587,7 @@ ipa201210.zip
 ipa201217.zip
 ipa201224.zip
 ipa201231.zip
-g190101.zip
+ipg190101.zip
 ipg190108.zip
 ipg190115.zip
 ipg190122.zip
