@@ -664,3 +664,284 @@ LINE 8071: ...of, and a pharmaceutically acceptable carrier.'], '{"Compoun...
                                                                 ^
 DETAIL:  Unexpected array element.
 
+malformed array literal: "{"Compounds","Methods of use","Processes","Inhibitors","Complement Factor D","Formula I","Formula I"","Formula I'"","Pharmaceutically acceptable salt","Pharmaceutical composition","Target","Inhibit","Regulate","Complement cascade","Excessive activation","Reduction"}"
+LINE 8736: ...of, and a pharmaceutically acceptable carrier.'], '{"Compoun...
+                                                                ^
+DETAIL:  Unexpected array element.
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+SSL connection has been closed unexpectedly
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: FATAL:  the database system is shutting down
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+connection to server at "patentlyv1-pg.postgres.database.azure.com" (9.141.158.72), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
