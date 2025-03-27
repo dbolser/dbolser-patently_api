@@ -613,7 +613,7 @@ def process_single_patent(xml_split, upload_to_vdb, fname):
         if upload_to_vdb:
             document_data = storage_object[0]
             is_pending = document_data["metadata"]["application_status"] == "pending"
-            insert_or_replace_document_pg(document_data, is_pending)
+            insert_or_replace_document_pg(document_data, is_pending, fname)
 
         return res.application_number  # return success indicator
 
