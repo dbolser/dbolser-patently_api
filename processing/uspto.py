@@ -33,7 +33,7 @@ AZURE_BLOB_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER") #"usptodev" #"u
 
 ENABLE_EMBEDDING_GENERATION = False
 ENABLE_KEYWORD_EXTRACTION = False
-NUM_WORKERS = 15
+NUM_WORKERS = 32
 
 class ReferentialDocument(BaseModel):
     publication_number: Optional[str] = None

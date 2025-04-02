@@ -81,5 +81,5 @@ if __name__ == "__main__":
     to_process = [url for url in queue if url not in processed]
     to_process.sort(key=lambda url: int(url.split("/")[-2]), reverse=True)
 
-    with ThreadPoolExecutor(max_workers=32) as executor:
+    with ThreadPoolExecutor(max_workers=16) as executor:
         executor.map(process_url, to_process)
