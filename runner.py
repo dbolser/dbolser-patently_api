@@ -16,11 +16,14 @@ from processing.uspto import process_single_file
 
 def construct_uspto_url(file_name):
     # Determine the type (application or grant)
-    file_type = "application" if file_name.startswith("ipa") else "grant"
+    file_type = "application" if (file_name.startswith("ipa") or file_name.startswith("pa"))  else "grant"
     
     # Extract the year and handle pre-2000 years
     year_prefix = "19" if int(file_name[3:5]) > 50 else "20"
-    year = year_prefix + file_name[3:5]
+    if file_name.startswith("ipa"):
+        year = year_prefix + file_name[3:5]
+    else:
+        year = file_name[2:4]
     
     # Build the final URL
     url = f"https://bulkdata.uspto.gov/data/patent/{file_type}/redbook/fulltext/{year}/{file_name}"
